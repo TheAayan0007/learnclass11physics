@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhysicsWala 11 — Learn Like Never Before</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e1a;--card:#111827;--card2:#1a2236;--accent:#00e5ff;--accent2:#ff6b6b;--accent3:#a78bfa;--accent4:#34d399;--text:#e2e8f0;--muted:#64748b;--border:rgba(255,255,255,0.07);--glow:0 0 30px rgba(0,229,255,0.15);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Nunito',sans-serif;min-height:100vh;overflow-x:hidden;}
+#stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle var(--dur,3s) ease-in-out infinite;}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(1);}50%{opacity:1;transform:scale(1.4);}}
+nav{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);padding:0 1.5rem;display:flex;align-items:center;height:58px;gap:.8rem;}
+.logo{font-family:'Baloo 2',cursive;font-size:1.4rem;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;white-space:nowrap;}
+.nav-back{background:none;border:1px solid var(--border);color:var(--muted);padding:.3rem .8rem;border-radius:8px;cursor:pointer;font-size:.82rem;font-family:'Nunito',sans-serif;transition:all .2s;display:none;white-space:nowrap;}
+.nav-back:hover{border-color:var(--accent);color:var(--accent);}
+.nav-bc{font-size:.82rem;color:var(--muted);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.nav-bc span{color:var(--accent);}
+.screen{display:none;position:relative;z-index:1;}
+.screen.active{display:block;}
+#hero{text-align:center;padding:3rem 1.5rem 1.5rem;position:relative;z-index:1;}
+.hero-title{font-family:'Baloo 2',cursive;font-size:clamp(2rem,5vw,3.8rem);font-weight:800;line-height:1.1;margin-bottom:.8rem;}
+.hl{background:linear-gradient(135deg,var(--accent),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:1rem;color:var(--muted);max-width:480px;margin:0 auto 1.8rem;}
+.hero-mascot{width:100px;margin:0 auto .8rem;animation:float 4s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+.badge{display:inline-block;background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.3);border-radius:20px;padding:.28rem .8rem;font-size:.78rem;color:var(--accent);}
+.chapter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.1rem;padding:0 1.3rem 3rem;max-width:1200px;margin:0 auto;position:relative;z-index:1;}
+.chapter-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.4rem;cursor:pointer;transition:all .3s;position:relative;overflow:hidden;border-top:3px solid var(--c,#00e5ff);}
+.chapter-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(0,0,0,.3));pointer-events:none;}
+.chapter-card:hover{transform:translateY(-5px);box-shadow:0 12px 35px rgba(0,0,0,.4);border-color:var(--c,#00e5ff);}
+.ch-num{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--muted);}
+.ch-icon{font-size:2.4rem;margin:.4rem 0;}
+.ch-title{font-family:'Baloo 2',cursive;font-size:1.05rem;font-weight:700;margin-bottom:.3rem;}
+.ch-desc{font-size:.8rem;color:var(--muted);line-height:1.5;}
+.ch-tag{display:inline-block;margin-top:.7rem;font-size:.7rem;padding:.18rem .55rem;border-radius:20px;font-weight:700;}
+.topic-header{padding:1.8rem 1.3rem 1.2rem;max-width:960px;margin:0 auto;position:relative;z-index:1;}
+.topic-header h2{font-family:'Baloo 2',cursive;font-size:1.8rem;font-weight:800;}
+.topic-header p{color:var(--muted);font-size:.9rem;margin-top:.3rem;}
+.progress-wrap{background:var(--card2);border-radius:20px;height:5px;margin:.8rem 0 0;}
+.progress-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--accent),var(--accent3));transition:width .6s;}
+.topic-list{max-width:960px;margin:0 auto;padding:0 1.3rem 3rem;display:grid;gap:.8rem;position:relative;z-index:1;}
+.topic-item{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem 1.3rem;cursor:pointer;display:flex;align-items:center;gap:.9rem;transition:all .3s;}
+.topic-item:hover{border-color:var(--accent3);transform:translateX(7px);box-shadow:var(--glow);}
+.topic-dot{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.topic-name{font-weight:700;font-size:.98rem;}
+.topic-hint{font-size:.78rem;color:var(--muted);margin-top:.1rem;}
+.topic-arr{color:var(--muted);font-size:1.3rem;transition:.2s;margin-left:auto;}
+.topic-item:hover .topic-arr{color:var(--accent);transform:translateX(4px);}
+.done-badge{font-size:.7rem;color:var(--accent4);background:rgba(52,211,153,.12);padding:.18rem .5rem;border-radius:8px;white-space:nowrap;}
+.lesson-wrap{max-width:880px;margin:0 auto;padding:1.3rem 1.3rem 3rem;position:relative;z-index:1;}
+.lesson-title{font-family:'Baloo 2',cursive;font-size:1.9rem;font-weight:800;margin-bottom:.2rem;}
+.lesson-meta{font-size:.82rem;color:var(--muted);margin-bottom:1.5rem;}
+.mascot-speech{display:flex;gap:.9rem;align-items:flex-start;background:var(--card2);border-radius:14px;padding:1rem 1.2rem;margin-bottom:1.4rem;border:1px solid rgba(167,139,250,.2);}
+.mascot-emoji{font-size:2.2rem;flex-shrink:0;}
+.bubble{background:rgba(167,139,250,.1);border-radius:10px;padding:.8rem 1rem;font-size:.88rem;color:#c4b5fd;line-height:1.75;position:relative;}
+.bubble::before{content:'';position:absolute;left:-8px;top:14px;border:8px solid transparent;border-right-color:rgba(167,139,250,.1);}
+.tabs{display:flex;gap:.4rem;margin-bottom:1.4rem;border-bottom:1px solid var(--border);}
+.tab{padding:.65rem 1.1rem;cursor:pointer;font-size:.88rem;font-weight:700;color:var(--muted);border-bottom:2.5px solid transparent;transition:.2s;margin-bottom:-1px;white-space:nowrap;}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+.anim-box{background:var(--card2);border:1px solid var(--border);border-radius:18px;overflow:hidden;margin-bottom:1.4rem;position:relative;}
+.anim-box canvas{display:block;width:100%;height:280px;}
+.anim-lbl{position:absolute;top:10px;left:12px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent);background:rgba(0,0,0,.5);padding:.18rem .55rem;border-radius:6px;}
+.anim-ctrls{display:flex;gap:.6rem;padding:.9rem 1rem;border-top:1px solid var(--border);flex-wrap:wrap;align-items:center;}
+.btn-c{background:none;border:1px solid var(--border);color:var(--text);padding:.35rem .9rem;border-radius:8px;cursor:pointer;font-size:.82rem;font-family:'Nunito',sans-serif;transition:all .2s;white-space:nowrap;}
+.btn-c:hover,.btn-c.on{background:var(--accent);color:#000;border-color:var(--accent);}
+.sl-wrap{display:flex;flex-direction:column;flex:1;min-width:120px;}
+.sl-wrap label{font-size:.78rem;color:var(--muted);margin-bottom:.2rem;}
+input[type=range]{width:100%;accent-color:var(--accent);}
+.sl-val{color:var(--accent);font-weight:700;}
+.explain-section{display:grid;gap:1rem;margin-bottom:1.3rem;}
+.explain-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.3rem;}
+.explain-card h3{font-family:'Baloo 2',cursive;font-size:1.15rem;margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem;}
+.explain-card p{color:#cbd5e1;line-height:1.85;font-size:.92rem;}
+.formula-box{background:#0d1b2a;border:1px solid rgba(0,229,255,.25);border-radius:10px;padding:.9rem 1.2rem;margin:.7rem 0;text-align:center;font-size:1.1rem;font-weight:700;color:var(--accent);letter-spacing:.5px;white-space:pre-line;}
+.highlight{background:linear-gradient(135deg,rgba(167,139,250,.12),rgba(0,229,255,.06));border-left:3px solid var(--accent3);border-radius:0 10px 10px 0;padding:.7rem 1rem;margin:.7rem 0;font-size:.87rem;color:#c4b5fd;}
+.q-section h3{font-family:'Baloo 2',cursive;font-size:1.3rem;margin-bottom:.9rem;color:var(--accent2);}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem;margin-bottom:.8rem;}
+.q-text{font-size:.93rem;margin-bottom:.9rem;line-height:1.7;}
+.q-opts{display:grid;gap:.45rem;}
+.qopt{background:var(--card2);border:1px solid var(--border);border-radius:9px;padding:.65rem .9rem;cursor:pointer;font-size:.86rem;transition:all .2s;display:flex;align-items:center;gap:.65rem;}
+.qopt:hover{border-color:var(--accent3);background:rgba(167,139,250,.1);}
+.qopt.ok{background:rgba(52,211,153,.15);border-color:var(--accent4);color:var(--accent4);}
+.qopt.ng{background:rgba(255,107,107,.12);border-color:var(--accent2);color:var(--accent2);}
+.opt-lt{width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.78rem;flex-shrink:0;}
+.q-exp{margin-top:.8rem;padding:.8rem;background:rgba(52,211,153,.08);border-radius:9px;font-size:.83rem;color:var(--accent4);border:1px solid rgba(52,211,153,.2);display:none;}
+.q-exp.show{display:block;}
+.fade-up{opacity:0;transform:translateY(16px);transition:opacity .45s,transform .45s;}
+.fade-up.vis{opacity:1;transform:none;}
+@media(max-width:600px){.chapter-grid{grid-template-columns:1fr;}.hero-title{font-size:2rem;}.anim-box canvas{height:210px;}.lesson-wrap{padding:1rem;}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+
+<nav>
+  <div class="logo">⚛ PhysicsWala 11</div>
+  <button class="nav-back" id="navBack" onclick="goBack()">← Back</button>
+  <div class="nav-bc" id="navBc"></div>
+</nav>
+
+<!-- HOME -->
+<div id="s-home" class="screen active">
+  <div id="hero">
+    <div class="hero-mascot">
+      <svg width="100" height="100" viewBox="0 0 100 100">
+        <ellipse cx="50" cy="68" rx="26" ry="28" fill="#1e3a5f" stroke="#00e5ff" stroke-width="2"/>
+        <circle cx="50" cy="36" r="22" fill="#fbbf24" stroke="#f59e0b" stroke-width="2"/>
+        <circle cx="43" cy="32" r="3.5" fill="white"/><circle cx="57" cy="32" r="3.5" fill="white"/>
+        <circle cx="44" cy="33" r="2" fill="#0f172a"/><circle cx="58" cy="33" r="2" fill="#0f172a"/>
+        <circle cx="44.5" cy="32.5" r=".8" fill="white"/><circle cx="58.5" cy="32.5" r=".8" fill="white"/>
+        <path d="M42 42 Q50 50 58 42" stroke="#92400e" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <rect x="34" y="56" width="7" height="10" rx="3" fill="#00e5ff" opacity=".7"/>
+        <ellipse cx="24" cy="70" rx="7" ry="12" fill="#1e3a5f" stroke="#00e5ff" stroke-width="1.5" transform="rotate(-15 24 70)"/>
+        <ellipse cx="76" cy="70" rx="7" ry="12" fill="#1e3a5f" stroke="#00e5ff" stroke-width="1.5" transform="rotate(15 76 70)"/>
+        <circle cx="86" cy="18" r="5" fill="none" stroke="#a78bfa" stroke-width="1.8"/>
+        <circle cx="86" cy="18" r="2" fill="#a78bfa"/>
+        <ellipse cx="86" cy="18" rx="10" ry="4" fill="none" stroke="#a78bfa" stroke-width="1.5" transform="rotate(30 86 18)"/>
+        <ellipse cx="86" cy="18" rx="10" ry="4" fill="none" stroke="#00e5ff" stroke-width="1.5" transform="rotate(-30 86 18)"/>
+      </svg>
+    </div>
+    <h1 class="hero-title">Master Class 11 <span class="hl">Physics</span></h1>
+    <p class="hero-sub">Interactive animations, HC Verma–style explanations & practice questions. Physics made simple! 🚀</p>
+    <div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem;">
+      <span class="badge">🎯 17 Chapters</span>
+      <span class="badge" style="background:rgba(167,139,250,.1);border-color:rgba(167,139,250,.3);color:var(--accent3);">🎬 Live Animations</span>
+      <span class="badge" style="background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.3);color:var(--accent4);">📝 Practice Questions</span>
+      <span class="badge" style="background:rgba(255,107,107,.1);border-color:rgba(255,107,107,.3);color:var(--accent2);">🤖 2D Mascot Guide</span>
+    </div>
+  </div>
+  <div style="text-align:center;font-family:'Baloo 2',cursive;font-size:1.2rem;font-weight:700;color:var(--muted);margin-bottom:1rem;position:relative;z-index:1;">📚 Pick Your Chapter</div>
+  <div class="chapter-grid" id="chGrid"></div>
+</div>
+
+<!-- TOPICS -->
+<div id="s-topics" class="screen">
+  <div class="topic-header">
+    <div style="font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.25rem;" id="t-chnum"></div>
+    <h2 id="t-chname"></h2>
+    <p id="t-chdesc"></p>
+    <div style="display:flex;align-items:center;gap:.8rem;margin-top:.9rem;">
+      <div class="progress-wrap" style="flex:1;"><div class="progress-fill" id="t-prog" style="width:0%"></div></div>
+      <span style="font-size:.78rem;color:var(--muted);" id="t-prog-txt"></span>
+    </div>
+  </div>
+  <div class="topic-list" id="topicList"></div>
+</div>
+
+<!-- LESSON -->
+<div id="s-lesson" class="screen">
+  <div class="lesson-wrap" id="lessonWrap"></div>
+</div>
+
+<script>
+// Stars
+(function(){const s=document.getElementById('stars');for(let i=0;i<100;i++){const d=document.createElement('div');d.className='star';d.style.cssText=`width:${Math.random()*2+.5}px;height:${Math.random()*2+.5}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--dur:${Math.random()*4+2}s;animation-delay:${Math.random()*5}s`;s.appendChild(d);}})();
+
+const CHAPTERS=[
+  {id:1,icon:'📏',title:'Introduction to Physics',color:'#00e5ff',desc:'Units, dimensions, errors & significant figures',topics:[
+    {id:'p1t1',name:'Physical Quantities & SI Units',hint:'7 fundamental quantities explained',icon:'📐'},
+    {id:'p1t2',name:'Dimensions & Dimensional Analysis',hint:'MLT framework & checking equations',icon:'🔢'},
+    {id:'p1t3',name:'Errors in Measurement',hint:'Absolute, relative & percentage error',icon:'⚠️'},
+    {id:'p1t4',name:'Significant Figures',hint:'Counting rules & rounding off',icon:'🔍'},
+  ]},
+  {id:2,icon:'🚀',title:'Kinematics: Straight Line',color:'#ff6b6b',desc:'Distance, velocity, acceleration, equations of motion',topics:[
+    {id:'kin1',name:'Distance vs Displacement',hint:'Scalar vs Vector quantities',icon:'📍'},
+    {id:'kin2',name:'Speed vs Velocity',hint:'Direction matters! Live car animation',icon:'🏃'},
+    {id:'kin3',name:'Acceleration',hint:'Rate of change of velocity',icon:'🏎️'},
+    {id:'kin4',name:'Equations of Motion',hint:'v=u+at, s=ut+½at², v²=u²+2as',icon:'📊'},
+    {id:'kin5',name:'Free Fall & Gravity',hint:'g = 9.8 m/s² — everything falls same!',icon:'🍎'},
+  ]},
+  {id:3,icon:'🎯',title:'Kinematics: Motion in Plane',color:'#a78bfa',desc:'Vectors, projectile motion & circular motion',topics:[
+    {id:'vec1',name:'Vectors — Addition & Subtraction',hint:'Triangle & Parallelogram law',icon:'➡️'},
+    {id:'vec2',name:'Projectile Motion',hint:'Horizontal + vertical combined',icon:'🏹'},
+    {id:'vec3',name:'Uniform Circular Motion',hint:'Centripetal acceleration concept',icon:'⭕'},
+    {id:'vec4',name:'Relative Velocity',hint:'Reference frame magic',icon:'🚂'},
+  ]},
+  {id:4,icon:'⚡',title:"Newton's Laws of Motion",color:'#34d399',desc:'Force, inertia, F=ma, action-reaction',topics:[
+    {id:'nwt1',name:'First Law: Inertia',hint:'Objects resist change in motion',icon:'🛋️'},
+    {id:'nwt2',name:'Second Law: F = ma',hint:'Interactive force simulator!',icon:'💪'},
+    {id:'nwt3',name:'Third Law: Action-Reaction',hint:'Equal & opposite forces',icon:'🤜'},
+    {id:'nwt4',name:'Free Body Diagrams',hint:'Drawing and analyzing all forces',icon:'📝'},
+  ]},
+  {id:5,icon:'🔗',title:'Friction',color:'#fb923c',desc:'Static, kinetic friction & inclined planes',topics:[
+    {id:'fric1',name:'Static vs Kinetic Friction',hint:'μₛ > μₖ always',icon:'🧱'},
+    {id:'fric2',name:'Laws of Friction',hint:'Normal force & μ relationship',icon:'⚖️'},
+    {id:'fric3',name:'Friction on Incline',hint:'Angle of repose & climbing',icon:'⛰️'},
+  ]},
+  {id:6,icon:'🌀',title:'Circular Motion',color:'#818cf8',desc:'Centripetal force, banking, conical pendulum',topics:[
+    {id:'circ1',name:'Centripetal Force',hint:'mv²/r pointing inward always',icon:'🎡'},
+    {id:'circ2',name:'Banking of Roads',hint:'Safe cornering speed formula',icon:'🏎️'},
+    {id:'circ3',name:'Vertical Circular Motion',hint:'Minimum speed at top condition',icon:'🎪'},
+  ]},
+  {id:7,icon:'⚙️',title:'Work, Energy & Power',color:'#f472b6',desc:'Work-energy theorem, KE, PE, conservation',topics:[
+    {id:'wep1',name:'Work Done by a Force',hint:'W = F·d·cosθ explained',icon:'🔨'},
+    {id:'wep2',name:'Kinetic Energy',hint:'KE = ½mv² derivation',icon:'💨'},
+    {id:'wep3',name:'Potential Energy',hint:'Gravitational & spring PE',icon:'🌊'},
+    {id:'wep4',name:'Conservation of Energy',hint:'Watch energy transform live!',icon:'♻️'},
+    {id:'wep5',name:'Power',hint:'P = W/t = F·v',icon:'⚡'},
+  ]},
+  {id:8,icon:'🎳',title:'Centre of Mass & Collisions',color:'#22d3ee',desc:'COM, momentum, elastic & inelastic collisions',topics:[
+    {id:'com1',name:'Centre of Mass',hint:'Weighted average position',icon:'⚖️'},
+    {id:'com2',name:'Linear Momentum & Impulse',hint:'p = mv & Impulse = FΔt',icon:'🏐'},
+    {id:'com3',name:'Elastic Collisions',hint:'Both KE & momentum conserved',icon:'💥'},
+    {id:'com4',name:'Inelastic Collisions',hint:'Momentum conserved, KE lost',icon:'🏏'},
+  ]},
+  {id:9,icon:'🔄',title:'Rotational Motion',color:'#fb7185',desc:'Torque, angular momentum, moment of inertia',topics:[
+    {id:'rot1',name:'Angular Quantities (θ, ω, α)',hint:'Rotational analogs of linear motion',icon:'🌀'},
+    {id:'rot2',name:'Torque',hint:'τ = r × F — the turning force',icon:'🔧'},
+    {id:'rot3',name:'Moment of Inertia',hint:'I = Σmr² for different shapes',icon:'🏋️'},
+    {id:'rot4',name:'Angular Momentum',hint:'L = Iω & conservation',icon:'💫'},
+  ]},
+  {id:10,icon:'🌍',title:'Gravitation',color:'#4ade80',desc:"Newton's law, orbital motion, escape velocity",topics:[
+    {id:'grav1',name:"Newton's Law of Gravitation",hint:'F = Gm₁m₂/r² with simulation',icon:'🍎'},
+    {id:'grav2',name:'Gravitational Field & Potential',hint:'g = GM/r² variation with height',icon:'🌐'},
+    {id:'grav3',name:'Escape Velocity',hint:'v_e = √(2gR) = 11.2 km/s',icon:'🚀'},
+    {id:'grav4',name:"Kepler's Laws & Orbits",hint:'T² ∝ r³ — planetary motion',icon:'🪐'},
+  ]},
+  {id:11,icon:'🧱',title:'Properties of Matter',color:'#fbbf24',desc:"Stress, strain, elasticity, Hooke's Law",topics:[
+    {id:'sol1',name:'Stress & Strain',hint:'Force per area & deformation ratio',icon:'💪'},
+    {id:'sol2',name:"Hooke's Law & Young's Modulus",hint:'F = kx, E = stress/strain',icon:'🌱'},
+    {id:'sol3',name:'Bulk & Shear Modulus',hint:'Compressibility and shape change',icon:'📦'},
+  ]},
+  {id:12,icon:'💧',title:'Fluid Mechanics',color:'#60a5fa',desc:'Pressure, buoyancy, Bernoulli, viscosity',topics:[
+    {id:'flu1',name:'Pressure in Fluids',hint:'P = ρgh — Pascal\'s law',icon:'🌊'},
+    {id:'flu2',name:"Archimedes' Principle",hint:'Buoyancy & floating objects',icon:'🚢'},
+    {id:'flu3',name:"Bernoulli's Equation",hint:'Fast flow = low pressure ✈️',icon:'✈️'},
+    {id:'flu4',name:'Viscosity & Surface Tension',hint:'Stokes law, capillary rise',icon:'💦'},
+  ]},
+  {id:13,icon:'🌡️',title:'Thermal Properties of Matter',color:'#f97316',desc:'Temperature, expansion & calorimetry',topics:[
+    {id:'thm1',name:'Temperature Scales',hint:'Celsius, Fahrenheit, Kelvin conversion',icon:'🌡️'},
+    {id:'thm2',name:'Thermal Expansion',hint:'Linear, area, volume expansion',icon:'📏'},
+    {id:'thm3',name:'Specific Heat & Calorimetry',hint:'Q = mcΔT experiments',icon:'☕'},
+    {id:'thm4',name:'Change of State & Latent Heat',hint:'Melting, boiling, sublimation',icon:'🧊'},
+  ]},
+  {id:14,icon:'🔥',title:'Thermodynamics',color:'#ef4444',desc:'Laws of thermodynamics, processes, entropy',topics:[
+    {id:'td1',name:'Zeroth Law & Thermal Equilibrium',hint:'The foundation of temperature',icon:'♾️'},
+    {id:'td2',name:'First Law: ΔU = Q - W',hint:'Energy conservation for heat',icon:'⚡'},
+    {id:'td3',name:'Thermodynamic Processes',hint:'Isothermal, adiabatic, isobaric PV diagrams',icon:'📈'},
+    {id:'td4',name:'Second Law & Entropy',hint:'Heat flows from hot to cold only',icon:'🔄'},
+  ]},
+  {id:15,icon:'💨',title:'Kinetic Theory of Gases',color:'#38bdf8',desc:'Ideal gas, molecular speeds, equipartition',topics:[
+    {id:'ktg1',name:'Ideal Gas Law',hint:'PV = nRT explained intuitively',icon:'🧪'},
+    {id:'ktg2',name:'Kinetic Energy of Molecules',hint:'KE = (3/2)kT per molecule',icon:'⚛️'},
+    {id:'ktg3',name:'Speed Distribution',hint:'v_rms, v_avg, v_most probable',icon:'💨'},
+  ]},
+  {id:16,icon:'〰️',title:'Oscillations & SHM',color:'#c084fc',desc:'Simple harmonic motion, springs, pendulums',topics:[
+    {id:'shm1',name:'Introduction to SHM',hint:'x = A sin(ωt + φ) animated!',icon:'〰️'},
+    {id:'shm2',name:'Energy in SHM',hint:'KE + PE = ½kA² = constant',icon:'⚡'},
+    {id:'shm3',name:'Simple Pendulum',hint:'T = 2π√(L/g) — try the sim!',icon:'⏱️'},
+    {id:'shm4',name:'Spring-Mass System',hint:'T = 2π√(m/k)',icon:'🌱'},
+  ]},
+  {id:17,icon:'🎵',title:'Waves & Sound',color:'#4ade80',desc:'Wave properties, sound, Doppler effect',topics:[
+    {id:'wav1',name:'Types of Waves',hint:'Transverse vs Longitudinal',icon:'🌊'},
+    {id:'wav2',name:'Wave Equation',hint:'v = fλ animated wave',icon:'📡'},
+    {id:'wav3',name:'Speed of Sound',hint:'v = √(γRT/M) in air',icon:'🔊'},
+    {id:'wav4',name:'Doppler Effect',hint:'Frequency shift with motion',icon:'🚑'},
+  ]},
+];
+
+const LESSONS={
+  'kin2':{
+    title:'Speed vs Velocity',ch:'Chapter 2: Kinematics',
+    mascot:'Hey! 👋 Speed and Velocity look similar but are VERY different! Speed is just HOW FAST. Velocity is HOW FAST + WHICH DIRECTION. Watch the car below — when it turns around, speed stays the same but velocity flips sign! 🔄',
+    anim:'speed-vel',
+    theory:[
+      {e:'🏃',t:'What is Speed?',p:'Speed is a SCALAR — it only tells you how fast something moves, with no direction. A car doing 60 km/h could be going North, South, East or West — we don\'t know from speed alone.',f:'Speed = Distance / Time',h:'💡 Speed is ALWAYS positive (or zero). You can never have negative speed!'},
+      {e:'🧭',t:'What is Velocity?',p:'Velocity is a VECTOR — it tells you BOTH the magnitude (how fast) AND the direction. "Moving at 60 km/h Northward" is velocity. Change direction → velocity changes even if speed stays same!',f:'Velocity = Displacement / Time',h:'💡 Velocity CAN be negative! Moving left at 30 km/h = velocity of -30 km/h.'},
+      {e:'📊',t:'Average vs Instantaneous',p:'Average velocity = total displacement ÷ total time. Instantaneous velocity = velocity at a specific moment (slope of x-t graph). If you go around a circle and come back, displacement = 0, so average velocity = 0!',f:'v_avg = Δx / Δt = (x₂ - x₁)/(t₂ - t₁)',h:'📝 HC Verma: A particle completing a full revolution has average velocity = ZERO but average speed > 0!'},
+    ],
+    quiz:[
+      {q:'A car goes 100 m East then 100 m West in 20 s. Average SPEED = ?',o:['0 m/s','10 m/s','5 m/s','20 m/s'],a:1,e:'Total distance = 200 m, time = 20 s. Speed = 200/20 = 10 m/s. Note: Average VELOCITY = 0 since displacement = 0!'},
+      {q:'Which is a VECTOR quantity?',o:['Speed','Distance','Velocity','Time'],a:2,e:'Velocity has both magnitude AND direction → vector. Speed, Distance, Time are all scalars.'},
+      {q:'A ball thrown UP at 20 m/s returns to same point. Speed on return is:',o:['0 m/s','10 m/s','20 m/s','40 m/s'],a:2,e:'By energy conservation, speed is same (20 m/s). But VELOCITY is now negative (downward direction)!'},
+    ]
+  },
+  'kin4':{
+    title:'Equations of Motion',ch:'Chapter 2: Kinematics',
+    mascot:'🎯 The 3 Equations of Motion are your SUPERPOWERS in kinematics! Any problem with constant acceleration, these 3 equations handle it all. Let\'s master them with the interactive simulator below!',
+    anim:'eom',
+    theory:[
+      {e:'📋',t:'The Three Golden Equations',p:'Under UNIFORM (constant) acceleration, three equations connect: initial velocity (u), final velocity (v), acceleration (a), displacement (s), and time (t). Memorize these — they\'re used in almost every kinematics problem!',f:'① v = u + at\n② s = ut + ½at²\n③ v² = u² + 2as',h:'⚠️ IMPORTANT: These equations are ONLY valid for constant acceleration!'},
+      {e:'🔍',t:'Equation ①: Velocity-Time',p:'Acceleration = (change in velocity) / time. So a = (v-u)/t, which rearranges to v = u + at. Start from rest (u=0)? Then v = at. Simple and elegant!',f:'v = u + at',h:'🎯 Use when you know u, a, t and want to find v.'},
+      {e:'📐',t:'Equation ②: Displacement-Time',p:'Displacement = average velocity × time. Average velocity = (u+v)/2. Substituting v = u+at: avg velocity = u + ½at. So s = ut + ½at².',f:'s = ut + ½at²',h:'🎯 Use when you know u, a, t and want displacement s.'},
+      {e:'⚡',t:'Equation ③: Velocity-Displacement',p:'Eliminate time from equations ① and ②. From ①: t = (v-u)/a. Substitute into ②. Simplify to get v² = u² + 2as. This equation has NO time in it!',f:'v² = u² + 2as',h:'🎯 Use this when TIME is not given or not needed!'},
+    ],
+    quiz:[
+      {q:'Car starts from rest, accelerates at 2 m/s². Speed after 5 s?',o:['5 m/s','10 m/s','2.5 m/s','20 m/s'],a:1,e:'v = u + at = 0 + 2×5 = 10 m/s ✓'},
+      {q:'Ball thrown up with u=20 m/s. Maximum height? (g=10 m/s²)',o:['10 m','20 m','40 m','5 m'],a:1,e:'At top, v=0. v²=u²-2gs → 0=400-20s → s=20 m ✓'},
+      {q:'Which equation to use when TIME is NOT given?',o:['v = u + at','s = ut + ½at²','v² = u² + 2as','Any'],a:2,e:'Equation ③ (v²=u²+2as) has no t, so use it when time is absent or not needed!'},
+    ]
+  },
+  'nwt2':{
+    title:"Newton's Second Law: F = ma",ch:"Chapter 4: Newton's Laws",
+    mascot:'🔥 F = ma — arguably the MOST powerful equation in classical physics! It tells you exactly how force creates acceleration. Use the sliders to push boxes with different forces and masses. Watch acceleration change! 📦',
+    anim:'fma',
+    theory:[
+      {e:'⚡',t:'The Law: F = ma',p:'The net force on an object = its mass × its acceleration. Double the force → double the acceleration. Double the mass → half the acceleration (for same force). Simple, elegant, universal!',f:'F_net = m × a\nor  a = F_net / m',h:'💡 F here is NET force — sum of ALL forces. Don\'t forget friction, gravity etc.!'},
+      {e:'📦',t:'Understanding Mass as Inertia',p:'Mass is resistance to change in motion. A truck needs much more force than a bicycle for the same acceleration. This is why it\'s harder to stop or start a heavy object!',f:'Same force, more mass → LESS acceleration\na = F/m',h:'🎯 SI unit of Force = Newton (N) = kg·m/s². 1 N = force to accelerate 1 kg at 1 m/s²'},
+      {e:'🤔',t:'Common Mistake: What is F?',p:'F in F=ma must be the NET force. If you push a box with 20N but friction is 5N, the net force is only 15N. Always draw a Free Body Diagram first to find the net force!',f:'F_net = F_applied − F_friction\na = (F_applied − f) / m',h:'📝 HC Verma Tip: ALWAYS draw a Free Body Diagram before applying Newton\'s 2nd Law!'},
+    ],
+    quiz:[
+      {q:'5 kg box, applied force 20 N, friction 5 N. Acceleration = ?',o:['4 m/s²','3 m/s²','5 m/s²','1 m/s²'],a:1,e:'F_net = 20 - 5 = 15 N. a = F/m = 15/5 = 3 m/s² ✓'},
+      {q:'Double both force AND mass. What happens to acceleration?',o:['Doubles','Halves','Stays the same','Quadruples'],a:2,e:'a = F/m. New a = 2F/2m = F/m. Unchanged! The two effects cancel each other. ✓'},
+      {q:'1 Newton equals:',o:['kg/m²','kg·m/s²','kg·m²/s','kg/s²'],a:1,e:'F = ma → Newton = kg × m/s² = kg·m/s² ✓'},
+    ]
+  },
+  'wep4':{
+    title:'Conservation of Energy',ch:'Chapter 7: Work, Energy & Power',
+    mascot:'🌟 Energy is NEVER created or destroyed! It just transforms. PE → KE → PE → KE... forever (without friction). Watch the bouncing ball transform energy before your eyes! This is one of the most beautiful laws in all of physics! 🎾',
+    anim:'energy',
+    theory:[
+      {e:'🔋',t:'The Conservation Law',p:'In a system with no friction or air resistance, total mechanical energy = KE + PE remains CONSTANT. Energy just switches forms — gravitational PE converts to KE and back.',f:'KE + PE = Constant\n½mv² + mgh = Constant',h:'⚠️ Valid ONLY when no non-conservative forces (friction, air drag) act!'},
+      {e:'🎢',t:'Roller Coaster Physics',p:'At the TOP: maximum height = max PE, minimum speed = min KE. At the BOTTOM: zero height = zero PE, maximum speed = max KE. Magic: mass cancels out — speed depends only on HEIGHT, not mass!',f:'mgh₁ + ½mv₁² = mgh₂ + ½mv₂²\nv₂ = √(v₁² + 2g(h₁-h₂))',h:'🎯 Drop from 20m? Speed at bottom = √(2×10×20) = 20 m/s. ANY mass!'},
+      {e:'📉',t:'With Friction — Energy Lost',p:'Friction is a non-conservative force that converts mechanical energy into heat. Mechanical energy decreases by exactly the work done by friction: |W_friction| = μmgd = loss in mechanical energy.',f:'KE₂ + PE₂ = KE₁ + PE₁ − |W_friction|',h:'📝 HC Verma: Total energy (mechanical + thermal) is STILL conserved. Nothing is truly "lost"!'},
+    ],
+    quiz:[
+      {q:'Ball (2 kg) falls from 10 m. Speed just before hitting ground? (g=10)',o:['10 m/s','14.1 m/s','20 m/s','100 m/s'],a:1,e:'mgh = ½mv² → v = √(2gh) = √(2×10×10) = √200 ≈ 14.1 m/s ✓'},
+      {q:'Where does a pendulum have MAXIMUM kinetic energy?',o:['At the top','At the bottom (mean position)','At 45°','Always equal'],a:1,e:'At the bottom, all PE converted to KE → KE is maximum. At the top, all KE converted to PE → KE = 0. ✓'},
+      {q:'Energy conservation (KE+PE=const) FAILS when:',o:['Only gravity acts','Friction is present','Body moves in vacuum','Large mass'],a:1,e:'Friction is a non-conservative force converting mechanical energy to heat. So mechanical energy is NOT conserved. ✓'},
+    ]
+  },
+  'shm1':{
+    title:'Simple Harmonic Motion',ch:'Chapter 16: Oscillations',
+    mascot:'〰️ SHM is everywhere in nature — pendulums, atomic vibrations, sound waves, LC circuits! The magic of SHM is that restoring force ∝ displacement. Watch our spring bounce and see the sine wave trace itself! So satisfying! 😍',
+    anim:'shm',
+    theory:[
+      {e:'〰️',t:'What Makes It "Simple Harmonic"?',p:'SHM is oscillation where the restoring force is directly proportional to displacement from mean position, and always directed TOWARD the mean position. The further you pull, the stronger it pulls back!',f:'F = -kx\na = -(ω²)x\n(negative = toward center)',h:'💡 The minus sign is KEY — force always opposes displacement. Always tries to return to center!'},
+      {e:'📐',t:'The Math: Position Equation',p:'Since acceleration ∝ -displacement, the solution is a sine/cosine wave. A = amplitude (max displacement), ω = angular frequency (rad/s), φ = initial phase (starting position in the cycle).',f:'x = A sin(ωt + φ)\nω = 2πf = 2π/T',h:'🎯 At t=0: if x=0, use sin. If x=A (starting from max), use cos. φ adjusts the starting point.'},
+      {e:'⏱️',t:'Time Period — The Key Formula',p:'The time to complete one full oscillation. For spring-mass: depends on mass & spring constant. For pendulum: depends on length & g. Crucial insight: neither depends on amplitude (for small amplitudes)!',f:'Spring: T = 2π√(m/k)\nPendulum: T = 2π√(L/g)',h:'📝 HC Verma: The pendulum period is INDEPENDENT of amplitude and mass — only depends on length and g!'},
+    ],
+    quiz:[
+      {q:'In SHM, velocity is MAXIMUM at:',o:['Extreme ends (x=A)','Mean position (x=0)','x = A/2','Always the same'],a:1,e:'At mean position, all PE → KE, so KE (and velocity) is maximum. At extremes, v=0. ✓'},
+      {q:'Spring k=100 N/m, mass m=1 kg. Time period T = ?',o:['2π/10 s','2π/√100 s','π/5 s','0.1 s'],a:0,e:'T = 2π√(m/k) = 2π√(1/100) = 2π/10 ≈ 0.628 s. Both option A (2π/10) are equal! ✓'},
+      {q:'Pendulum on Moon (g_moon=g/6). Period compared to Earth?',o:['Same','√6 times longer','6 times longer','6 times shorter'],a:1,e:'T = 2π√(L/g). T_moon = 2π√(L/(g/6)) = √6 × T_earth. So √6 ≈ 2.45 times longer on Moon. ✓'},
+    ]
+  },
+  'grav1':{
+    title:"Newton's Law of Gravitation",ch:'Chapter 10: Gravitation',
+    mascot:'🍎 An apple falling inspired Newton to discover the law that governs everything from falling apples to orbiting planets! Every mass attracts every other mass — always, everywhere. Adjust the masses and distance below to feel the force! 🌍',
+    anim:'gravity',
+    theory:[
+      {e:'🌍',t:'The Universal Law',p:'Every particle in the universe attracts every other particle with a force proportional to the product of their masses and inversely proportional to the square of the distance between them.',f:'F = G × m₁m₂ / r²\nG = 6.67 × 10⁻¹¹ N·m²/kg²',h:'💡 G is the Universal Gravitational Constant — same value EVERYWHERE in the universe, for all masses!'},
+      {e:'📉',t:'Inverse Square Law',p:'If distance doubles, gravity becomes 4× weaker (not 2×). It decreases with the SQUARE of distance. This is why astronauts feel weightless far from Earth — gravity becomes extremely weak, but never truly zero.',f:'F ∝ 1/r²\nDouble r → F becomes F/4\nTriple r → F becomes F/9',h:'🎯 Gravity NEVER reaches zero — it just gets incredibly small. Even stars trillions of km away attract each other!'},
+      {e:'🌐',t:'Surface Gravity (g)',p:'Near Earth\'s surface, gravitational acceleration g ≈ 9.8 m/s². This comes from Newton\'s law: F = mg = GMm/R². The mass m cancels! So g depends only on Earth\'s mass M and radius R.',f:'g = GM/R²\ng ≈ 9.8 m/s² at surface',h:'📝 HC Verma: g is slightly more at poles (9.83) than equator (9.78) because Earth is slightly flattened — radius is smaller at poles!'},
+    ],
+    quiz:[
+      {q:'Distance between two masses is tripled. Gravity becomes:',o:['1/3 times','1/6 times','1/9 times','3 times'],a:2,e:'F ∝ 1/r². If r→3r, F→F/3²=F/9. Gravity becomes 1/9 of original! ✓'},
+      {q:'Value of Universal Gravitational Constant G:',o:['9.8 N/kg','6.67×10⁻¹¹ Nm²/kg²','3×10⁸ m/s','1.6×10⁻¹⁹ C'],a:1,e:'G = 6.67 × 10⁻¹¹ N·m²/kg² — it\'s tiny! That\'s why we don\'t feel gravity between everyday objects. ✓'},
+      {q:"Earth's radius doubles, same mass. Surface g becomes:",o:['2g','g/2','g/4','4g'],a:2,e:'g = GM/R². If R→2R, g = GM/(4R²) = g/4. Gravity becomes one-fourth at the new surface! ✓'},
+    ]
+  },
+};
+
+let curCh=null, curTopic=null, afr=null, aState={};
+
+function renderChapters(){
+  document.getElementById('chGrid').innerHTML=CHAPTERS.map(c=>`
+    <div class="chapter-card fade-up" style="--c:${c.color}" onclick="openChapter(${c.id})">
+      <div class="ch-num">Chapter ${c.id}</div>
+      <div class="ch-icon">${c.icon}</div>
+      <div class="ch-title">${c.title}</div>
+      <div class="ch-desc">${c.desc}</div>
+      <div class="ch-tag" style="background:${c.color}20;color:${c.color}">${c.topics.length} Topics</div>
+    </div>`).join('');
+  requestAnimationFrame(()=>document.querySelectorAll('.fade-up').forEach(e=>e.classList.add('vis')));
+}
+
+const studied={};
+
+function openChapter(id){
+  curCh=CHAPTERS.find(c=>c.id===id);
+  showScreen('topics');
+  document.getElementById('t-chnum').textContent='Chapter '+id;
+  document.getElementById('t-chname').textContent=curCh.title;
+  document.getElementById('t-chdesc').textContent=curCh.desc;
+  const done=curCh.topics.filter(t=>studied[t.id]).length;
+  document.getElementById('t-prog').style.width=(done/curCh.topics.length*100)+'%';
+  document.getElementById('t-prog-txt').textContent=done+' / '+curCh.topics.length+' done';
+  document.getElementById('topicList').innerHTML=curCh.topics.map((t,i)=>`
+    <div class="topic-item fade-up" style="animation-delay:${i*.055}s" onclick="openTopic('${t.id}')">
+      <div class="topic-dot" style="background:${curCh.color}18;color:${curCh.color}">${t.icon}</div>
+      <div style="flex:1">
+        <div class="topic-name">${t.name}</div>
+        <div class="topic-hint">${t.hint}</div>
+      </div>
+      ${studied[t.id]?'<span class="done-badge">✓ Done</span>':''}
+      <div class="topic-arr">›</div>
+    </div>`).join('');
+  requestAnimationFrame(()=>document.querySelectorAll('.fade-up').forEach(e=>e.classList.add('vis')));
+  document.getElementById('navBack').style.display='inline-block';
+  document.getElementById('navBc').innerHTML='<span>'+curCh.title+'</span>';
+}
+
+function openTopic(id){
+  curTopic=id; studied[id]=true;
+  showScreen('lesson');
+  const L=LESSONS[id];
+  if(!L){renderGeneric(id);return;}
+  const wrap=document.getElementById('lessonWrap');
+  wrap.innerHTML=`
+    <div class="lesson-title fade-up">${L.title}</div>
+    <div class="lesson-meta fade-up">${L.ch}</div>
+    <div class="mascot-speech fade-up">
+      <div class="mascot-emoji">🤖</div>
+      <div class="bubble">${L.mascot}</div>
+    </div>
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(0,this)">🎬 Animation</div>
+      <div class="tab" onclick="switchTab(1,this)">📖 Theory</div>
+      <div class="tab" onclick="switchTab(2,this)">🧠 Quiz</div>
+    </div>
+    <div id="tc0">${buildAnim()}</div>
+    <div id="tc1" style="display:none">${buildTheory(L)}</div>
+    <div id="tc2" style="display:none">${buildQuiz(L)}</div>`;
+  requestAnimationFrame(()=>{document.querySelectorAll('.fade-up').forEach(e=>e.classList.add('vis'));startAnim(L.anim);});
+  document.getElementById('navBc').innerHTML=`<a href="#" onclick="openChapter(${curCh.id});return false" style="color:var(--muted);text-decoration:none">${curCh.title}</a> › <span>${L.title}</span>`;
+}
+
+function buildAnim(){
+  return`<div class="anim-box"><div class="anim-lbl">🎬 Live Simulation</div><canvas id="ac" width="800" height="280"></canvas><div class="anim-ctrls" id="actrls"></div></div>
+  <div class="mascot-speech"><div class="mascot-emoji">🧪</div><div class="bubble">Use the <strong>sliders</strong> above to change values and watch the physics happen in real time! Click <strong>Pause</strong> to freeze and study the snapshot.</div></div>`;
+}
+
+function buildTheory(L){
+  return`<div class="explain-section">${(L.theory||[]).map(t=>`<div class="explain-card fade-up"><h3>${t.e} ${t.t}</h3><p>${t.p}</p><div class="formula-box">${t.f}</div>${t.h?`<div class="highlight">${t.h}</div>`:''}</div>`).join('')}</div>`;
+}
+
+function buildQuiz(L){
+  return`<div class="q-section"><h3>📝 Practice Questions</h3>${(L.quiz||[]).map((q,i)=>`<div class="qcard"><div class="q-text"><strong>Q${i+1}.</strong> ${q.q}</div><div class="q-opts">${q.o.map((o,j)=>`<div class="qopt" onclick="ans(${i},${j},${q.a},'${q.e.replace(/'/g,"\\'")}')"><div class="opt-lt">${String.fromCharCode(65+j)}</div>${o}</div>`).join('')}</div><div class="q-exp" id="qe${i}"></div></div>`).join('')}</div>`;
+}
+
+function switchTab(i,el){
+  [0,1,2].forEach(j=>{const t=document.getElementById('tc'+j);if(t)t.style.display=j===i?'block':'none';});
+  document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('active',j===i));
+  if(i===0)setTimeout(()=>startAnim(LESSONS[curTopic]?.anim),80);
+  requestAnimationFrame(()=>document.querySelectorAll('.fade-up').forEach(e=>e.classList.add('vis')));
+}
+
+function ans(qi,oi,correct,exp){
+  const card=document.querySelectorAll('.qcard')[qi];
+  card.querySelectorAll('.qopt').forEach((o,i)=>{o.style.pointerEvents='none';if(i===correct)o.classList.add('ok');else if(i===oi)o.classList.add('ng');});
+  const e=document.getElementById('qe'+qi); e.textContent='💡 '+exp; e.classList.add('show');
+}
+
+function renderGeneric(id){
+  const t=curCh.topics.find(x=>x.id===id);
+  document.getElementById('lessonWrap').innerHTML=`
+    <div class="lesson-title">${t.name}</div>
+    <div class="lesson-meta">${curCh.title}</div>
+    <div class="mascot-speech"><div class="mascot-emoji">🤖</div><div class="bubble">Welcome to <strong>${t.name}</strong>! This topic covers: <em>${t.hint}</em>. The full interactive lesson is ready — study the animation and theory below!</div></div>
+    <div class="anim-box"><div class="anim-lbl">🎬 Visualization</div><canvas id="ac" width="800" height="280"></canvas></div>
+    <div class="explain-section" style="margin-top:1rem">
+      <div class="explain-card"><h3>📖 ${t.name}</h3><p>This is an important concept from HC Verma Volume 1. Key idea: <strong>${t.hint}</strong></p>
+      <div class="highlight">📝 From HC Verma: Study the solved examples carefully before attempting exercises. Each example builds intuition for the next. Physics is learned by doing!</div></div>
+    </div>`;
+  setTimeout(()=>{const c=document.getElementById('ac');if(c){c.width=c.offsetWidth||700;animWave(c,c.getContext('2d'));}},80);
+}
+
+function showScreen(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s-'+n).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(afr){cancelAnimationFrame(afr);afr=null;}
+}
+
+function goBack(){
+  if(document.getElementById('s-lesson').classList.contains('active')){showScreen('topics');openChapter(curCh.id);}
+  else if(document.getElementById('s-topics').classList.contains('active')){showScreen('home');document.getElementById('navBack').style.display='none';document.getElementById('navBc').innerHTML='';}
+}
+
+// ===== ANIMATIONS =====
+function getCanvas(){return document.getElementById('ac');}
+
+function startAnim(type){
+  if(afr){cancelAnimationFrame(afr);afr=null;}
+  const c=getCanvas(); if(!c)return;
+  c.width=c.offsetWidth||700; c.height=280;
+  aState={playing:true,t:0};
+  const ctx=c.getContext('2d');
+  const ctrl=document.getElementById('actrls'); if(ctrl)ctrl.innerHTML='';
+  const fns={'speed-vel':animSpeedVel,'eom':animEOM,'fma':animFMA,'energy':animEnergy,'shm':animSHM,'gravity':animGrav};
+  if(fns[type])fns[type](c,ctx,ctrl);else animWave(c,ctx);
+}
+
+function mkCtrl(html){const d=document.getElementById('actrls');if(d)d.innerHTML=html;}
+
+function ah(ctx,x,y,angle,col){ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-10,-5);ctx.lineTo(-10,5);ctx.closePath();ctx.fill();ctx.restore();}
+
+function car(ctx,x,y,dir){
+  ctx.save();ctx.translate(dir<0?(x+50):x,y);if(dir<0)ctx.scale(-1,1);
+  ctx.fillStyle='#3b82f6';ctx.beginPath();(ctx.roundRect||ctx.rect).call(ctx,0,0,52,22,5);ctx.fill();
+  ctx.fillStyle='#60a5fa';ctx.beginPath();(ctx.roundRect||ctx.rect).call(ctx,8,-15,36,17,4);ctx.fill();
+  ctx.fillStyle='rgba(147,197,253,.65)';ctx.beginPath();(ctx.roundRect||ctx.rect).call(ctx,10,-13,32,13,3);ctx.fill();
+  [8,38].forEach(wx=>{ctx.fillStyle='#1e293b';ctx.beginPath();ctx.arc(wx,22,7,0,Math.PI*2);ctx.fill();ctx.fillStyle='#475569';ctx.beginPath();ctx.arc(wx,22,3,0,Math.PI*2);ctx.fill();});
+  ctx.restore();
+}
+
+function bgGrad(ctx,W,H,c1='#0f172a',c2='#1e293b'){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,c1);g.addColorStop(1,c2);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);}
+
+function animSpeedVel(c,ctx,ctrl){
+  aState.spd=2; aState.dir=1; aState.cx=80;
+  mkCtrl(`<button class="btn-c on" id="bp" onclick="toggleP()">⏸ Pause</button>
+    <div class="sl-wrap"><label>Speed: <span class="sl-val" id="sv">2</span> m/s</label><input type="range" min="1" max="7" value="2" oninput="document.getElementById('sv').textContent=this.value;aState.spd=+this.value"></div>`);
+  function draw(){
+    const W=c.width,H=c.height;
+    ctx.clearRect(0,0,W,H); bgGrad(ctx,W,H);
+    ctx.fillStyle='#374151';ctx.fillRect(0,H*.65,W,H*.28);
+    ctx.strokeStyle='#fbbf24';ctx.setLineDash([28,18]);ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(0,H*.78);ctx.lineTo(W,H*.78);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#334155';ctx.font='11px Nunito';ctx.textAlign='center';
+    for(let i=0;i<=W;i+=100)ctx.fillText(i+'m',i,H*.96);
+    if(aState.playing){aState.cx+=aState.dir*aState.spd;if(aState.cx>W-80)aState.dir=-1;if(aState.cx<50)aState.dir=1;}
+    car(ctx,aState.cx,H*.57,aState.dir);
+    // Velocity arrow
+    ctx.strokeStyle=aState.dir>0?'#34d399':'#ff6b6b';ctx.lineWidth=3;
+    const ax=aState.cx+26,ay=H*.47,vl=aState.spd*14;
+    ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(ax+aState.dir*vl,ay);ctx.stroke();
+    ah(ctx,ax+aState.dir*vl,ay,aState.dir>0?0:Math.PI,aState.dir>0?'#34d399':'#ff6b6b');
+    // Labels
+    ctx.font='bold 13px Nunito';ctx.textAlign='left';
+    ctx.fillStyle='#00e5ff';ctx.fillText('Speed = '+aState.spd+' m/s  (always positive)',14,28);
+    ctx.fillStyle=aState.dir>0?'#34d399':'#ff6b6b';
+    ctx.fillText('Velocity = '+(aState.dir>0?'+':'-')+aState.spd+' m/s  (direction matters!)',14,50);
+    afr=requestAnimationFrame(draw);
+  }draw();
+}
+
+function animEOM(c,ctx,ctrl){
+  aState={...aState,u:10,a:4,t:0,playing:true};
+  mkCtrl(`<button class="btn-c on" id="bp" onclick="toggleP()">⏸ Pause</button>
+    <div class="sl-wrap"><label>Initial u: <span class="sl-val" id="uv">10</span> m/s</label><input type="range" min="0" max="30" value="10" oninput="document.getElementById('uv').textContent=this.value;aState.u=+this.value;aState.t=0"></div>
+    <div class="sl-wrap"><label>Accel a: <span class="sl-val" id="av">4</span> m/s²</label><input type="range" min="-8" max="14" value="4" oninput="document.getElementById('av').textContent=this.value;aState.a=+this.value;aState.t=0"></div>`);
+  function draw(){
+    const W=c.width,H=c.height;
+    ctx.clearRect(0,0,W,H);bgGrad(ctx,W,H);
+    ctx.fillStyle='#374151';ctx.fillRect(0,H-38,W,38);
+    if(aState.playing)aState.t+=0.03;
+    const {u,a,t}=aState;
+    const v=u+a*t, s=u*t+.5*a*t*t;
+    if(s<0||s>W-90){aState.t=0;}
+    const cx=Math.max(20,Math.min((s/2),W-90));
+    car(ctx,cx,H-84,1);
+    // v arrow
+    if(Math.abs(v)>0.3){
+      ctx.strokeStyle='#00e5ff';ctx.lineWidth=3;
+      ctx.beginPath();ctx.moveTo(cx+52,H-74);ctx.lineTo(cx+52+Math.sign(v)*Math.abs(v)*2.5,H-74);ctx.stroke();
+      ah(ctx,cx+52+Math.sign(v)*Math.abs(v)*2.5,H-74,v>0?0:Math.PI,'#00e5ff');
+    }
+    // info box
+    ctx.fillStyle='rgba(0,0,0,.55)';ctx.beginPath();(ctx.roundRect||ctx.rect).call(ctx,10,10,240,98,10);ctx.fill();
+    ctx.textAlign='left';ctx.font='bold 13px Nunito';
+    ctx.fillStyle='#00e5ff';ctx.fillText('① v = u + at',20,34);
+    ctx.fillStyle='#a78bfa';ctx.fillText(`  v = ${u}+${a}×${t.toFixed(1)} = ${v.toFixed(1)} m/s`,20,54);
+    ctx.fillStyle='#34d399';ctx.fillText(`② s = ut+½at² = ${(s).toFixed(1)} m`,20,74);
+    ctx.fillStyle='#fbbf24';ctx.fillText(`③ v² = u²+2as = ${(v*v).toFixed(0)}`,20,94);
+    afr=requestAnimationFrame(draw);
+  }draw();
+}
+
+function animFMA(c,ctx,ctrl){
+  aState={...aState,F:20,m:5,ff:4,t:0,bx:70,playing:true};
+  mkCtrl(`<button class="btn-c on" id="bp" onclick="toggleP()">⏸ Pause</button>
+    <div class="sl-wrap"><label>Force F: <span class="sl-val" id="fv">20</span>N</label><input type="range" min="5" max="60" value="20" oninput="document.getElementById('fv').textContent=this.value;aState.F=+this.value;aState.t=0;aState.bx=70"></div>
+    <div class="sl-wrap"><label>Mass m: <span class="sl-val" id="mv">5</span>kg</label><input type="range" min="1" max="20" value="5" oninput="document.getElementById('mv').textContent=this.value;aState.m=+this.value;aState.t=0;aState.bx=70"></div>
+    <div class="sl-wrap"><label>Friction f: <span class="sl-val" id="ffv">4</span>N</label><input type="range" min="0" max="20" value="4" oninput="document.getElementById('ffv').textContent=this.value;aState.ff=+this.value;aState.t=0;aState.bx=70"></div>`);
+  function draw(){
+    const W=c.width,H=c.height;
+    ctx.clearRect(0,0,W,H);bgGrad(ctx,W,H);
+    ctx.fillStyle='#374151';ctx.fillRect(0,H-38,W,38);
+    const {F,m,ff}=aState;
+    const Fn=Math.max(0,F-ff),a=Fn/m;
+    if(aState.playing){aState.t+=0.04;aState.bx=70+.5*a*aState.t*aState.t*18;}
+    if(aState.bx>W-90){aState.bx=70;aState.t=0;}
+    const bx=aState.bx,by=H-86,bw=62,bh=42;
+    ctx.fillStyle='#3b82f6';ctx.beginPath();(ctx.roundRect||ctx.rect).call(ctx,bx,by,bw,bh,6);ctx.fill();
+    ctx.strokeStyle='#60a5fa';ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle='white';ctx.font='bold 13px Nunito';ctx.textAlign='center';ctx.fillText(m+'kg',bx+bw/2,by+bh/2+5);
+    // Applied force arrow
+    ctx.strokeStyle='#00e5ff';ctx.lineWidth=4;
+    ctx.beginPath();ctx.moveTo(bx-45,by+bh/2);ctx.lineTo(bx-3,by+bh/2);ctx.stroke();
+    ah(ctx,bx-3,by+bh/2,0,'#00e5ff');
+    ctx.fillStyle='#00e5ff';ctx.font='bold 11px Nunito';ctx.fillText('F='+F+'N',bx-25,by+bh/2-10);
+    // friction
+    if(ff>0){
+      ctx.strokeStyle='#ff6b6b';ctx.lineWidth=3;
+      ctx.beginPath();ctx.moveTo(bx+bw+42,by+bh/2);ctx.lineTo(bx+bw+3,by+bh/2);ctx.stroke();
+      ah(ctx,bx+bw+3,by+bh/2,Math.PI,'#ff6b6b');
+      ctx.fillStyle='#ff6b6b';ctx.fillText('f='+ff+'N',bx+bw+23,by+bh/2-10);
+    }
+    // info
+    ctx.fillStyle='rgba(0,0,0,.55)';ctx.beginPath();(ctx.roundRect||ctx.rect).call(ctx,10,10,230,80,10);ctx.fill();
+    ctx.textAlign='left';ctx.font='bold 13px Nunito';
+    ctx.fillStyle='#34d399';ctx.fillText('F_net = '+F+'-'+ff+' = '+Fn+' N',20,34);
+    ctx.fillStyle='#a78bfa';ctx.fillText('a = '+Fn+'/'+m+' = '+a.toFixed(2)+' m/s²',20,56);
+    ctx.fillStyle='#fbbf24';ctx.fillText('F=ma → '+m+'×'+a.toFixed(2)+'='+Fn.toFixed(1)+' N',20,78);
+    afr=requestAnimationFrame(draw);
+  }draw();
+}
+
+function animEnergy(c,ctx,ctrl){
+  aState={...aState,t:0,dh:220,playing:true};
+  mkCtrl(`<button class="btn-c on" id="bp" onclick="toggleP()">⏸ Pause</button>
+    <div class="sl-wrap"><label>Drop height: <span class="sl-val" id="dhv">220</span>px</label><input type="range" min="60" max="240" value="220" oninput="document.getElementById('dhv').textContent=this.value;aState.dh=+this.value;aState.t=0"></div>`);
+  function draw(){
+    const W=c.width,H=c.height;
+    ctx.clearRect(0,0,W,H);bgGrad(ctx,W,H,'#020617','#0f172a');
+    ctx.fillStyle='#374151';ctx.fillRect(0,H-28,W,28);
+    const g=10,dh=aState.dh;
+    if(aState.playing)aState.t+=0.04;
+    let y=.5*g*aState.t*aState.t*2.5;
+    if(y>dh){aState.t=0;y=0;}
+    const ballY=28+y,h=Math.max(0,dh-y);
+    const vSq=2*g*(dh-h)/2.5,v=Math.sqrt(Math.max(0,vSq));
+    const total=g*dh/2.5;const pe=g*h/2.5,ke=vSq/2;
+    // ball
+    let bg=ctx.createRadialGradient(W/2-5,ballY-5,2,W/2,ballY,16);
+    bg.addColorStop(0,'#fbbf24');bg.addColorStop(1,'#f59e0b');
+    ctx.fillStyle=bg;ctx.beginPath();ctx.arc(W/2,ballY,16,0,Math.PI*2);ctx.fill();
+    // height line
+    ctx.strokeStyle='rgba(52,211,153,.5)';ctx.setLineDash([5,5]);ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(W/2+22,ballY);ctx.lineTo(W/2+70,ballY);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(W/2+22,H-28);ctx.lineTo(W/2+70,H-28);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(W/2+55,ballY);ctx.lineTo(W/2+55,H-28);ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle='#34d399';ctx.font='bold 11px Nunito';ctx.textAlign='left';
+    ctx.fillText('h='+h.toFixed(0),W/2+58,(ballY+H-28)/2);
+    // energy bars
+    const bx=W-145,bh2=160;
+    ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();(ctx.roundRect||ctx.rect).call(ctx,bx,18,128,bh2+30,8);ctx.fill();
+    ctx.fillStyle='#64748b';ctx.font='10px Nunito';ctx.textAlign='center';ctx.fillText('Energy',bx+64,35);
+    const maxH=bh2-10;
+    const peH=total>0?Math.min(pe/total*maxH,maxH):0;
+    const keH=total>0?Math.min(ke/total*maxH,maxH):0;
+    ctx.fillStyle='#a78bfa';ctx.beginPath();(ctx.roundRect||ctx.rect).call(ctx,bx+12,35+maxH-peH,44,peH,4);ctx.fill();
+    ctx.fillStyle='#00e5ff';ctx.beginPath();(ctx.roundRect||ctx.rect).call(ctx,bx+72,35+maxH-keH,44,keH,4);ctx.fill();
+    ctx.strokeStyle='#fbbf24';ctx.setLineDash([4,4]);ctx.lineWidth=1.2;
+    ctx.beginPath();ctx.moveTo(bx+5,35);ctx.lineTo(bx+123,35);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#a78bfa';ctx.fillText('PE',bx+34,35+maxH+18);
+    ctx.fillStyle='#00e5ff';ctx.fillText('KE',bx+94,35+maxH+18);
+    ctx.fillStyle='#fbbf24';ctx.font='9px Nunito';ctx.textAlign='left';ctx.fillText('Total E',bx+5,33);
+    afr=requestAnimationFrame(draw);
+  }draw();
+}
+
+function animSHM(c,ctx,ctrl){
+  aState={...aState,t:0,amp:80,freq:1,playing:true};
+  mkCtrl(`<button class="btn-c on" id="bp" onclick="toggleP()">⏸ Pause</button>
+    <div class="sl-wrap"><label>Amplitude: <span class="sl-val" id="av2">80</span>px</label><input type="range" min="20" max="110" value="80" oninput="document.getElementById('av2').textContent=this.value;aState.amp=+this.value"></div>
+    <div class="sl-wrap"><label>Frequency: <span class="sl-val" id="fv2">1.0</span>Hz</label><input type="range" min="0.3" max="3" step="0.1" value="1.0" oninput="document.getElementById('fv2').textContent=(+this.value).toFixed(1);aState.freq=+this.value"></div>`);
+  const trail=[];
+  function draw(){
+    const W=c.width,H=c.height,cx=W/2,cy=H/2;
+    ctx.clearRect(0,0,W,H);bgGrad(ctx,W,H);
+    if(aState.playing)aState.t+=0.025;
+    const A=aState.amp,ω=2*Math.PI*aState.freq,t=aState.t;
+    const x=A*Math.cos(ω*t),v=-A*ω*Math.sin(ω*t);
+    const bx=cx+x;
+    // wall
+    ctx.fillStyle='#374151';ctx.fillRect(0,cy-52,14,104);
+    // spring
+    const n=14,sx=14,ex=bx-16;
+    ctx.strokeStyle='#94a3b8';ctx.lineWidth=2;ctx.beginPath();
+    for(let i=0;i<=n*2;i++){const px=sx+(ex-sx)*i/(n*2),py=cy+(i%2===0?0:10)*(i%4<2?1:-1);i===0?ctx.moveTo(px,py):ctx.lineTo(px,py);}
+    ctx.stroke();
+    // trail
+    trail.push({x:bx+Math.sin(ω*t*0.5)*20});
+    if(trail.length>130)trail.shift();
+    for(let i=1;i<trail.length;i++){const al=i/trail.length*.6;ctx.strokeStyle=`rgba(0,229,255,${al})`;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(trail[i-1].x,cy+Math.sin(ω*(t-(trail.length-1-i)*0.025))*30);ctx.lineTo(trail[i].x,cy+Math.sin(ω*(t-(trail.length-1-i+1)*0.025))*30);ctx.stroke();}
+    // center line
+    ctx.strokeStyle='rgba(255,255,255,.12)';ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(cx,24);ctx.lineTo(cx,H-24);ctx.stroke();ctx.setLineDash([]);
+    // ball
+    let bg2=ctx.createRadialGradient(bx-5,cy-5,2,bx,cy,18);
+    bg2.addColorStop(0,'#a78bfa');bg2.addColorStop(1,'#7c3aed');
+    ctx.fillStyle=bg2;ctx.beginPath();ctx.arc(bx,cy,18,0,Math.PI*2);ctx.fill();
+    // velocity arrow
+    if(Math.abs(v)>3){ctx.strokeStyle='#34d399';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(bx,cy+26);ctx.lineTo(bx+v*.25,cy+26);ctx.stroke();ah(ctx,bx+v*.25,cy+26,v>0?0:Math.PI,'#34d399');}
+    // info
+    ctx.fillStyle='rgba(0,0,0,.55)';ctx.beginPath();(ctx.roundRect||ctx.rect).call(ctx,10,10,200,80,8);ctx.fill();
+    ctx.textAlign='left';ctx.font='bold 13px Nunito';
+    ctx.fillStyle='#a78bfa';ctx.fillText('x = '+x.toFixed(1)+' px',18,32);
+    ctx.fillStyle='#34d399';ctx.fillText('v = '+v.toFixed(1)+' px/s',18,54);
+    ctx.fillStyle='#fbbf24';ctx.fillText('T = '+(1/aState.freq).toFixed(2)+' s',18,76);
+    afr=requestAnimationFrame(draw);
+  }draw();
+}
+
+function animGrav(c,ctx,ctrl){
+  aState={...aState,m1:20,m2:20,dist:200,playing:true};
+  mkCtrl(`<button class="btn-c on" id="bp" onclick="toggleP()">⏸ Pause</button>
+    <div class="sl-wrap"><label>Mass 1: <span class="sl-val" id="m1v">20</span>kg</label><input type="range" min="5" max="50" value="20" oninput="document.getElementById('m1v').textContent=this.value;aState.m1=+this.value"></div>
+    <div class="sl-wrap"><label>Mass 2: <span class="sl-val" id="m2v">20</span>kg</label><input type="range" min="5" max="50" value="20" oninput="document.getElementById('m2v').textContent=this.value;aState.m2=+this.value"></div>
+    <div class="sl-wrap"><label>Distance: <span class="sl-val" id="dv">200</span></label><input type="range" min="80" max="380" value="200" oninput="document.getElementById('dv').textContent=this.value;aState.dist=+this.value"></div>`);
+  function draw(){
+    const W=c.width,H=c.height;
+    ctx.clearRect(0,0,W,H);bgGrad(ctx,W,H,'#020617','#0f172a');
+    // stars bg
+    ctx.fillStyle='rgba(255,255,255,.4)';
+    for(let i=0;i<35;i++)ctx.fillRect((i*173+7)%W,(i*99+11)%(H-40),Math.random()*2,Math.random()*2);
+    const {m1,m2,dist}=aState;
+    const G=6.67e-11,F=G*m1*m2/(dist*dist*0.0001);
+    const x1=W/2-dist/2,x2=W/2+dist/2,y=H/2;
+    const Fs=Math.min(F*5e10,90);
+    // arrows
+    ctx.strokeStyle='#ff6b6b';ctx.lineWidth=3.5;
+    ctx.beginPath();ctx.moveTo(x1-45,y);ctx.lineTo(x1+Fs-2,y);ctx.stroke();ah(ctx,x1+Fs-2,y,0,'#ff6b6b');
+    ctx.beginPath();ctx.moveTo(x2+45,y);ctx.lineTo(x2-Fs+2,y);ctx.stroke();ah(ctx,x2-Fs+2,y,Math.PI,'#ff6b6b');
+    // masses
+    const r1=8+m1*.5,r2=8+m2*.5;
+    let g1=ctx.createRadialGradient(x1-r1*.3,y-r1*.3,2,x1,y,r1);g1.addColorStop(0,'#60a5fa');g1.addColorStop(1,'#1d4ed8');
+    ctx.fillStyle=g1;ctx.beginPath();ctx.arc(x1,y,r1,0,Math.PI*2);ctx.fill();
+    let g2=ctx.createRadialGradient(x2-r2*.3,y-r2*.3,2,x2,y,r2);g2.addColorStop(0,'#fb923c');g2.addColorStop(1,'#c2410c');
+    ctx.fillStyle=g2;ctx.beginPath();ctx.arc(x2,y,r2,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='white';ctx.font='bold 12px Nunito';ctx.textAlign='center';
+    ctx.fillText(m1+'kg',x1,y-r1-9);ctx.fillText(m2+'kg',x2,y-r2-9);
+    // distance marker
+    ctx.strokeStyle='#64748b';ctx.setLineDash([4,4]);ctx.lineWidth=1.2;
+    ctx.beginPath();ctx.moveTo(x1,y+55);ctx.lineTo(x2,y+55);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#94a3b8';ctx.font='11px Nunito';ctx.fillText('r = '+dist+' units',(x1+x2)/2,y+70);
+    // formula
+    ctx.fillStyle='rgba(0,0,0,.6)';ctx.beginPath();(ctx.roundRect||ctx.rect).call(ctx,W/2-125,10,250,52,8);ctx.fill();
+    ctx.fillStyle='#ff6b6b';ctx.font='bold 13px Nunito';ctx.fillText('F = Gm₁m₂/r²',W/2,30);
+    ctx.fillStyle='#fbbf24';ctx.font='12px Nunito';ctx.fillText('F = '+F.toExponential(2)+' N',W/2,52);
+    afr=requestAnimationFrame(draw);
+  }draw();
+}
+
+function animWave(c,ctx){
+  let t=0;
+  function draw(){
+    const W=c.width,H=c.height;
+    ctx.clearRect(0,0,W,H);bgGrad(ctx,W,H);
+    t+=0.025;
+    ctx.strokeStyle='#00e5ff';ctx.lineWidth=2.5;ctx.beginPath();
+    for(let x=0;x<W;x++){const y=H/2+65*Math.sin(x*.02+t);x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.stroke();
+    ctx.strokeStyle='#a78bfa';ctx.lineWidth=2;ctx.beginPath();
+    for(let x=0;x<W;x++){const y=H/2+40*Math.sin(x*.034+t*1.4+1);x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.stroke();
+    ctx.fillStyle='rgba(255,255,255,.55)';ctx.font='17px Nunito';ctx.textAlign='center';
+    ctx.fillText('✨ Physics is the language of the universe!',W/2,H/2-88);
+    afr=requestAnimationFrame(draw);
+  }draw();
+}
+
+function toggleP(){
+  aState.playing=!aState.playing;
+  const b=document.getElementById('bp');
+  if(b){b.textContent=aState.playing?'⏸ Pause':'▶ Play';b.classList.toggle('on',aState.playing);}
+}
+
+renderChapters();
+</script>
+</body>
+</html>
